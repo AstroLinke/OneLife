@@ -33,6 +33,21 @@ class EcosystemTests(unittest.TestCase):
         self.assertGreater(u.mutations,0)
         self.assertGreater(u.deaths,0)
 
+    def test_browser_reference_at_400_ticks(self):
+        # The browser engine was executed with this configuration and PRNG.
+        u = Ecosystem()
+        for _ in range(400):
+            u.step()
+        s = u.snapshot()
+        expected = {"year":400,"population":180,"distinct_genomes":18,
+                    "births":1050,"sexual_births":49,"asexual_births":1001,
+                    "base_mutations":89,"deaths":871,"starvation_deaths":853,
+                    "age_deaths":18,"moves":19087,"peak_population":278,
+                    "max_generation":13,"food_energy":465,"cell_energy":2516,
+                    "energy_input":115200,"rejected_input":7095,
+                    "energy_spent":110649,"death_energy":259,"energy_balance_error":0}
+        self.assertEqual({k:s[k] for k in expected},expected)
+
     def test_controls_and_repeatability(self):
         cfg = Config(mating=False,mutation=0)
         a,b = Ecosystem(cfg),Ecosystem(cfg)
