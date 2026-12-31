@@ -16,6 +16,24 @@ The first bounded simulation now runs. It is a research toy, with one deliberate
 
 Read [the physics specification](docs/physics.md) for the implemented rules and [the research plan](docs/research.md) for controls, measurements, and prior work.
 
+## Model v2: 3D DNA-inspired artificial life
+
+A separate Python engine now runs on a true X/Y/Z lattice with six neighbors. Its executable genomes store A/C/G/T bases; four bases encode an instruction byte and the complementary strand is derived. Copy mutations change individual bases. The original 2D model is unchanged.
+
+```sh
+python3 main3d.py --mode seeded --years 1000 --mutation 0 --no-pace
+python3 main3d.py --mode random --years 10000 --seed 2 --no-pace
+```
+
+Optional native 3D viewer (final lattice and double helix; no browser required):
+
+```sh
+python3 -m pip install matplotlib
+python3 main3d.py --years 1000 --no-pace --view
+```
+
+Read the [model v2 specification](docs/dna3d.md) for the rules, controls, and limitations. This is digital DNA encoding, not biological chemistry. The default seed copies along +z, and random-start runs contain no designed copier.
+
 ## Run it
 
 ```text
