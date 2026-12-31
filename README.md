@@ -2,6 +2,8 @@
 
 **Define the laws. Let complexity emerge. Observe the universe.**
 
+Licensed under the MIT License; see [LICENSE](LICENSE).
+
 Genesis is an artificial-life research project. Its question is: **What are the minimum computational laws necessary for life-like systems to emerge and evolve independently?** It does not attempt to reproduce Earth's history or promise spontaneous life, intelligence, or open-ended evolution.
 
 ## Current status: small runnable model
