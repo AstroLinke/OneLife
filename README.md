@@ -1,10 +1,14 @@
-# Genesis
+# OneLife
 
 **Define the laws. Let complexity emerge. Observe the universe.**
 
 Licensed under the MIT License; see [LICENSE](LICENSE).
 
-Genesis is an artificial-life research project. Its question is: **What are the minimum computational laws necessary for life-like systems to emerge and evolve independently?** It does not attempt to reproduce Earth's history or promise spontaneous life, intelligence, or open-ended evolution.
+OneLife (originally named Genesis) is an artificial-life research project. Its question is: **What are the minimum computational laws necessary for life-like systems to emerge and evolve independently?** It does not attempt to reproduce Earth's history or promise spontaneous life, intelligence, or open-ended evolution.
+
+## မြန်မာဘာသာဖြင့် လေ့လာရန် / Illustrated Burmese guides
+
+[စိတ်ကူးစတင်ပုံ — Origin](docs/how-it-started-my.md) · [Architecture](docs/architecture-my.md) · [Experiments](docs/experiments-my.md) · [AstroLinke blog](https://astrolinke.github.io/blog/)
 
 ## Current status: small runnable model
 
