@@ -1,6 +1,6 @@
-# Proposed computational laws (Phase 0)
+# Computational laws (model version 1)
 
-These are **design proposals**, not implemented behavior or experimental observations. Keep the rules identical between experiments A and B. Change a rule only as a newly named model version.
+These rules are implemented in the first small simulation; they are not experimental observations. Keep them identical between experiments A and B. Change a rule only as a newly named model version.
 
 ## Space, memory, and time
 
@@ -9,7 +9,7 @@ These are **design proposals**, not implemented behavior or experimental observa
 - A site's local energy is an integer in `0..C`. An active site also has bounded processor state: program counter `pc` in `0..L-1`, memory pointer `p` in `0..L-1`, accumulator `a` in `0..255`, and selected tape (`self`, north, east, south, or west). This state is engine state, not inherited genome data.
 - A site is active at tick zero if its initial word at tape index zero is nonzero. Later, an inactive site becomes active at the **next tick** if that word changes from `0` to nonzero. New processor state is `pc = p = a = 0`, selected tape = `self`. If word zero becomes zero, the processor is removed at the next tick. Energy starvation pauses execution; it does not remove the processor. This entry-word convention is supplied by the model. At most `width × height` sites can be active.
 - At each tick: (1) inject a configured number of single energy units into randomly chosen sites, capped by `C`; (2) take the active-site list from the start of the execution phase; (3) shuffle that list with the run's explicit seeded `random.Random` instance; (4) visit each listed site once. A site with zero local energy waits. Otherwise, debit one local energy unit, fetch the current word, execute it, and update `pc`. A site activated by a write waits until the next tick. Writes are visible immediately to later sites in the shuffled order. Log the actual order or the seed and deterministic implementation version for replay.
-- A maximum tick count and a researcher stop control end every run. Grid size, `L`, and energy cap bound the number of tape words and processor states. One instruction per active site per tick bounds work; invalid operations consume their one energy unit and act as no-ops.
+- A maximum tick count and a researcher stop control end every run. One tick is called one simulated year for the command-line clock; it has no biological or geological duration. The default pacing target is 1,000 ticks per real second, subject to computer speed. Grid size, `L`, and energy cap bound the number of tape words and processor states. One instruction per active site per tick bounds work; invalid operations consume their one energy unit and act as no-ops.
 
 ## Minimum instruction set
 
@@ -30,9 +30,9 @@ The default `pc` update is `(pc + 1) mod L`. The jump offset is relative to that
 
 ## How copying is possible
 
-A human can design a short program that starts with `p = L - 1`, repeatedly reads its own word at `p`, selects an adjacent tape, writes the accumulator to that same index, selects itself again, decrements `p`, and jumps back. A conditional branch can return to the start after index zero is copied. Copying in descending index order writes the entry word last, so an initially empty neighbor first becomes active with a complete tape. With `L = 16`, a candidate loop can fit in eight words; its exact genome belongs in the later seeded-replication phase, alongside a test proving that it works. A mutation on any `WRITE` may alter the deposited word according to the configured probability; the PRNG seed controls the draws.
+The human-designed seed starts with `p = L - 1`, repeatedly reads its own word at `p`, selects the eastern tape, writes the accumulator to that same index, selects itself again, decrements `p`, and jumps back. A conditional branch returns to the start after index zero is copied. Copying in descending index order writes the entry word last, so an initially empty neighbor first becomes active with a complete tape. The eight-word seed is defined in `genesis/processor.py`; zero words fill the rest of the tape. It only copies eastward, so edge position strongly limits its spread. A mutation on any `WRITE` may alter the deposited word according to the configured probability; the PRNG seed controls the draws.
 
-No instruction tells the engine to create offspring. **The engine still supplies** the grid slots, entry-word activation rule, processor reset, energy injection, instruction semantics, and mutation mechanism. A future successful copier would demonstrate replication *under these laws*, not abiogenesis.
+No instruction tells the engine to create offspring. **The engine still supplies** the grid slots, entry-word activation rule, processor reset, energy injection, instruction semantics, and mutation mechanism. The designed copier demonstrates replication *under these laws*, not abiogenesis.
 
 ## Energy accounting
 

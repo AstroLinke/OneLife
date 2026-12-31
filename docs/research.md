@@ -7,11 +7,11 @@
 - **A, seeded evolution:** a later human-designed ancestor should copy into a free adjacent site when enough energy is available. With mutation on writes, some descendants may differ and persist under a resource constraint. Copying under zero mutation is a basic control. This hypothesis concerns descendants of an engineered copier.
 - **B, random start:** random instruction tapes may or may not produce a persistent copier within a finite run. The null outcome is important; occasional activity, a filled site, or a single matching tape does not establish replication.
 
-No results exist yet. Hypotheses are not claims that the system will produce adaptation or complexity.
+No formal multi-seed experimental results are reported yet. The working seeded copier verifies a mechanism; it does not show adaptation or complexity.
 
 ## Experimental protocol for later phases
 
-Record a JSON configuration for every run: model version, experiment label, grid dimensions, tape length, energy cap, injection rate, initial tape distribution or ancestor identifier, mutation probability, random seed, maximum ticks, and software revision. Use one `random.Random(seed)` per run. Log sampled tick measurements to CSV and summary metadata to JSON. To repeat a run, use the same code revision, configuration, and seed.
+The program records a JSON configuration for every run: model version, experiment label, grid dimensions, tape length, energy cap, injection rate, initial tape distribution or designed ancestor, mutation probability, random seed, and requested ticks. It uses one `random.Random(seed)` per run and logs sampled tick measurements to CSV. To repeat a run, use the same code revision, configuration, and seed. A future version should record the code revision automatically.
 
 For each experiment report: research question, hypothesis, initial conditions, computational laws, controlled variables, observations, results, limitations, and alternative explanations. Compare multiple independent seeds; do not select a favorable seed after seeing outcomes. Keep raw run records separate from interpretation.
 
@@ -19,7 +19,7 @@ Suggested first controls: a seeded copier with mutation disabled; the same ances
 
 ## Measurements and checks
 
-Early measurements: active-site count, distinct complete tapes, copy attempts, activation events, changed-word writes, energy input, stored energy, instruction losses, and capacity rejection. Define a **candidate lineage** only after logging parent-to-target write provenance; activation alone is insufficient. Later measures may include lineage persistence, extinction events, resource consumption, genome diversity, and behavioral diversity. Fixed tape length makes genome-length comparisons meaningless in version 1.
+Current measurements: active-site count, distinct complete tapes, writes, activation and deactivation events, mutation events, energy input, stored energy, instruction losses, energy transfers, and capacity rejection. A full-write activation requires one source to have written every word of an inactive target before its entry word activated; an identical full copy also matches the source tape at activation. These are candidate copy indicators, not lineage proof. Later measures may include lineage persistence, extinction events, resource consumption, genome diversity, and behavioral diversity. Fixed tape length makes genome-length comparisons meaningless in version 1.
 
 Test a proposed copier by tracing every instruction, verifying the deposited tape, and checking whether descendants themselves copy. Compare against no-mutation and no-ancestor controls. Investigate alternative explanations such as accidental activation by a single write, stale processor state, scheduler order, or incorrect energy accounting. A striking screenshot is not evidence of a lineage.
 
