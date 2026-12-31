@@ -16,6 +16,18 @@ The first bounded simulation now runs. It is a research toy, with one deliberate
 
 Read [the physics specification](docs/physics.md) for the implemented rules and [the research plan](docs/research.md) for controls, measurements, and prior work.
 
+## Model v3: digital cell ecosystem (latest experiment)
+
+Start with one DNA-bearing cell in a 3D world. Cells move, collect finite food energy, age, reproduce asexually or mate with neighbors, inherit and mutate genes, and die. The observer controls energy, simulated time, and environmental interventions.
+
+```sh
+python3 main_ecosystem.py --years 10000 --rate 1000 --event extinction --event-year 10000
+python3 main_ecosystem.py --years 10000 --no-pace
+python3 -m unittest discover -s tests
+```
+
+For a native live 3D plot, install matplotlib in your Python environment and add `--view`. The interactive [OneLife ecosystem laboratory](https://astrolinke.github.io/onelife/) implements the same model with browser controls. See the [v3 specification](docs/ecosystem.md) for exact rules, controls and limitations. This is an agent-based digital ecosystem with supplied cell and reproduction rules, not molecular biology or a demonstration of abiogenesis. Models v1 and v2 remain available below.
+
 ## Model v2: 3D DNA-inspired artificial life
 
 A separate Python engine now runs on a true X/Y/Z lattice with six neighbors. Its executable genomes store A/C/G/T bases; four bases encode an instruction byte and the complementary strand is derived. Copy mutations change individual bases. The original 2D model is unchanged.
