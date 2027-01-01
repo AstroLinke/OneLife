@@ -38,7 +38,7 @@ python3 main_complexity.py --years 1000000 --no-pace
 python3 main_complexity.py --years 1000 --mutation 0 --no-pace
 python3 -m unittest discover -s tests
 ```
-The native viewer is optional (`--view`, matplotlib). Website: https://astrolinke.github.io/onelife/ . The lab shows program words, membrane, bonds, signals, statistics and historical replay. A tick is not an Earth year. Speed targets are not guaranteed. The model has bounded resources, program length and computation; no open-ended evolution is guaranteed.
+The native viewer is optional (`--view`, matplotlib). Website: https://astrolinke.github.io/onelife/v4/ . The lab shows program words, membrane, bonds, signals, statistics and historical replay. A tick is not an Earth year. Speed targets are not guaranteed. The model has bounded resources, program length and computation; no open-ended evolution is guaranteed.
 
 ## Verification
 The JavaScript default-seed run was executed for 1000 ticks: 248 surviving cells, 2022 births, 11 predation deaths, 142 damage actions, 147 units transferred, 11 bonds formed and broken, 134 signals, 103 repairs and 47 structural mutations, zero energy accounting error. No bonds remained at tick 1000. The zero-mutation control at 250 ticks had none of the new actions. Separate engineered two-cell unit scenarios exercise primitives, not evidence of evolved behaviors. The browser replay reproduced exact states at sampled years. Python implements the same rules and PRNG and includes a regression fixture from that browser run; run its tests independently to confirm parity. A single run is not proof of adaptive predation or cooperation.
