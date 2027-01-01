@@ -16,7 +16,19 @@ The first bounded simulation now runs. It is a research toy, with one deliberate
 
 Read [the physics specification](docs/physics.md) for the implemented rules and [the research plan](docs/research.md) for controls, measurements, and prior work.
 
-## Model v3: digital cell ecosystem (latest experiment)
+## Model v4: emergent complexity (latest experiment)
+
+Behavioral DNA executes a bounded virtual program with mutable instructions and variable length. Local primitives permit energy transfer, membrane damage/absorption, repair, bonding and signaling. The basic founder does not contain these new behaviors. No stages or species are scripted; whether useful strategies or stable groups emerge is an experimental question.
+
+```sh
+python3 main_complexity.py --years 10000 --rate 1000 --event extinction --event-year 10000
+python3 main_complexity.py --years 1000000 --no-pace
+python3 -m unittest discover -s tests
+```
+
+[Model v4 specification](docs/complexity.md) · [Live web laboratory](https://astrolinke.github.io/onelife/). The original v1, v2 and v3 engines remain available. The optional Python viewer is a basic live scatter plot; the web lab includes DNA instructions, bond visualization and historical replay.
+
+## Model v3: digital cell ecosystem
 
 Start with one DNA-bearing cell in a 3D world. Cells move, collect finite food energy, age, reproduce asexually or mate with neighbors, inherit and mutate genes, and die. The observer controls energy, simulated time, and environmental interventions.
 
