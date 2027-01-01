@@ -16,7 +16,19 @@ The first bounded simulation now runs. It is a research toy, with one deliberate
 
 Read [the physics specification](docs/physics.md) for the implemented rules and [the research plan](docs/research.md) for controls, measurements, and prior work.
 
-## Model v4: emergent complexity (latest experiment)
+## Model v5: solar evolution (latest experiment)
+
+A continuous directional sun supplies renewable energy. Cells must harvest it or receive energy from other cells through their own evolved programs. Attack and repair cost one energy and change membrane integrity by one. Membrane strength and memory size are inherited. Mutual bonds, attached births, coordinated group motion and fission are possible without a cooperative fitness bonus. Genome ceiling is configurable from 8 to 4096 words (default 256). No prescribed 50/50 outcome.
+
+```sh
+python3 main_solar.py --years 1000000 --seed 1 --no-pace --sample-every 1000
+python3 main_solar.py --years 1000000 --seed 5 --max-words 1024 --no-pace
+python3 -m unittest discover -s tests
+```
+
+[Model v5 specification](docs/solar.md) · [Solar web lab](https://astrolinke.github.io/onelife/) · [Preserved v4 web lab](https://astrolinke.github.io/onelife/v4/). The native v5 run stops at natural extinction by default. Prior engines and data are unchanged.
+
+## Model v4: emergent complexity
 
 Behavioral DNA executes a bounded virtual program with mutable instructions and variable length. Local primitives permit energy transfer, membrane damage/absorption, repair, bonding and signaling. The basic founder does not contain these new behaviors. No stages or species are scripted; whether useful strategies or stable groups emerge is an experimental question.
 
@@ -26,7 +38,7 @@ python3 main_complexity.py --years 1000000 --no-pace
 python3 -m unittest discover -s tests
 ```
 
-[Model v4 specification](docs/complexity.md) · [Live web laboratory](https://astrolinke.github.io/onelife/). The original v1, v2 and v3 engines remain available. The optional Python viewer is a basic live scatter plot; the web lab includes DNA instructions, bond visualization and historical replay.
+[Model v4 specification](docs/complexity.md) · [v4 web laboratory](https://astrolinke.github.io/onelife/v4/). The original v1, v2 and v3 engines remain available. The optional Python viewer is a basic live scatter plot; the web lab includes DNA instructions, bond visualization and historical replay.
 
 ## Model v3: digital cell ecosystem
 
@@ -38,7 +50,7 @@ python3 main_ecosystem.py --years 10000 --no-pace
 python3 -m unittest discover -s tests
 ```
 
-For a native live 3D plot, install matplotlib in your Python environment and add `--view`. The interactive [OneLife ecosystem laboratory](https://astrolinke.github.io/onelife/) implements the same model with browser controls. See the [v3 specification](docs/ecosystem.md) for exact rules, controls and limitations. This is an agent-based digital ecosystem with supplied cell and reproduction rules, not molecular biology or a demonstration of abiogenesis. Models v1 and v2 remain available below.
+For a native live 3D plot, install matplotlib in your Python environment and add `--view`. The latest [OneLife web laboratory](https://astrolinke.github.io/onelife/) implements v5; use the native v3 CLI for the original ecosystem. See the [v3 specification](docs/ecosystem.md) for exact rules, controls and limitations. This is an agent-based digital ecosystem with supplied cell and reproduction rules, not molecular biology or a demonstration of abiogenesis. Models v1 and v2 remain available below.
 
 ## Model v2: 3D DNA-inspired artificial life
 
