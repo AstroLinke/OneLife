@@ -66,7 +66,7 @@ class Complexity(Ecosystem):
                 return None
             p=self.index(x,y,z)
             return p if p in choices else None
-        if d==7:
+        if d==7 and self.rng.chance(c.t[8]/100):
             high=max(self.food[p] for p in choices)
             choices=[p for p in choices if self.food[p]==high]
         elif d in (8,9,10,11):
