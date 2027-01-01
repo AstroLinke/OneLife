@@ -41,7 +41,7 @@ Age and intervention deaths remove remaining cell energy from the model, counted
 - starvation: stop external food energy injection (stored food remains).
 - stop: stop advancing ticks and preserve living cells.
 
-Each intervention records the tick and pre/post metrics. Browser live settings allow energy input, mutation and mating to change mid-run; the JSON logs these changes. The schedule is applied on reset. The browser and Python engine share xorshift32-v1, bounded unsigned seeds, integer energy, identical traversal rules and trait mappings. A 400-tick default browser reference is included in the Python regression tests; identical results are intended but require running the Python suite to confirm. Graphics, wall-clock speed, and sample frequency do not affect the engine's RNG.
+Each intervention records the tick and pre/post metrics. Browser live settings allow energy input, mutation and mating to change mid-run; the JSON logs these changes. The schedule is applied on reset. The browser and Python engine share xorshift32-v1, bounded unsigned seeds, integer energy, identical traversal rules and trait mappings. A 400-tick default browser reference is included in the Python regression tests. The committed Python engine was independently executed locally (its Git blob hash matched the repository) and its 400-tick snapshot matched the browser reference exactly. A 10000-tick native CLI run also verified extinction, pre/post snapshots and CSV/JSON export. This checks the default trajectory, not every possible configuration. Graphics, wall-clock speed, and sample frequency do not affect the engine's RNG.
 
 ## Run and observe
 
