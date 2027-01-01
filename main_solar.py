@@ -44,7 +44,7 @@ def main():
     viewer = None
     if a.view:
         try:
-            from genesis.ecosystem_view import Viewer
+            from genesis.solar_view import Viewer
             viewer = Viewer(u)
         except ImportError:
             p.error("install matplotlib in your Python environment to use --view")
