@@ -15,9 +15,9 @@ from genesis.chemistry import Config, Chemistry as Ecosystem
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name, default in (("width",32),("height",32),("depth",32),("founders",1),
-                          ("seed",1),("energy-input",32768),("food-cap",40),
-                          ("initial-food",0),("max-words",256),("years",10000),("event-year",10000),
-                          ("sample-every",100),("diffusion",512),("day-length",120),("season-length",1200),("temperature",24),("climate-amplitude",8)):
+                          ("seed",1),("energy-input",65536),("food-cap",40),
+                          ("initial-food",0),("max-words",256),("years",1000),("event-year",1000),
+                          ("sample-every",100),("diffusion",512),("day-length",16),("season-length",1200),("temperature",24),("climate-amplitude",8)):
         p.add_argument("--"+name,type=int,default=default)
     p.add_argument("--mutation",type=float,default=.005)
     p.add_argument("--rate",type=float,default=1000,
