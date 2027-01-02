@@ -18,9 +18,9 @@ class Config(SolarConfig):
     width:int=32
     height:int=32
     depth:int=32
-    energy_input:int=32768
+    energy_input:int=65536
     diffusion:int=512
-    day_length:int=120
+    day_length:int=16
     season_length:int=1200
     temperature:int=24
     climate_amplitude:int=8
@@ -114,9 +114,12 @@ class Chemistry(Solar):
         a=self.config.climate_amplitude
         return self.config.temperature+(2*self._triangle(self.config.season_length)-100)*a//100+(self._triangle(self.config.day_length)-50)*a//100-max(0,self.waterline-1-z)//4
 
+    def pressure(self,p):
+        return max(0,self.waterline-1-self.coords(p)[2])
+
     def _stress(self,c):
         t=self.temperature(c.pos)
-        cost=max(0,5-t,t-40)//5
+        cost=max(0,5-t,t-40)//5+max(0,self.pressure(c.pos)-c.hp_max)//8
         self.thermal_cost+=min(cost,max(0,c.energy-c.t[2]-max(0,(c.hp_max-6)//4)))
         return cost
 
@@ -376,7 +379,7 @@ class Chemistry(Solar):
                                 int(b is not None),c.hp,self.food[c.pos],len(c.bonds),
                                 b.hp if b else 0,c.age,c.energy-(b.energy if b else 0),
                                 int(c.energy>=c.t[5]),int(bool(b and b.dna==c.dna)),
-                                c.signal,remaining,light[c.pos],self.temperature(c.pos)][n])%256
+                                c.signal,self.chem[BODY[c.slot%5]][c.pos],light[c.pos],self.temperature(c.pos)][n])%256
                     elif b is not None:
                         if op==9:
                             self._transfer(c,b,n)
@@ -427,7 +430,7 @@ class Chemistry(Solar):
                  respiration_reactions=self.respiration_reactions,abiotic_respiration=self.abiotic_respiration,
                  diffusion_moves=self.diffusion_moves,gravity_moves=self.gravity_moves,
                  material_harvest=self.material_harvest,material_shared=self.material_shared,
-                 thermal_cost=self.thermal_cost,temperature_surface=self.temperature((self.waterline-1)*self.config.width*self.config.height),
+                 thermal_cost=self.thermal_cost,pressure_max=max((self.pressure(c.pos) for c in self.cells.values()),default=0),temperature_surface=self.temperature((self.waterline-1)*self.config.width*self.config.height),
                  sun_direction=self._direction(),waterline=self.waterline)
         s.update({key:totals[k] for k,key in enumerate(SPECIES)})
         s.update({"atoms_"+key:atoms[k] for k,key in enumerate(ELEMENTS)})
@@ -435,7 +438,7 @@ class Chemistry(Solar):
 
     def population(self):
         return [dict(v,reserve=self.cells[v["id"]].reserve[:],
-                     temperature=self.temperature(v["pos"])) for v in super().population()]
+                     temperature=self.temperature(v["pos"]),pressure=self.pressure(v["pos"])) for v in super().population()]
 
     def environment(self):
         return dict(species=SPECIES,concentrations=self.chem,stored_energy=self.food,
