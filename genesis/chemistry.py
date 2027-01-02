@@ -48,6 +48,8 @@ class Chemistry(Solar):
     def __init__(self,config=Config()):
         super().__init__(config)
         self.waterline=max(1,config.depth//2)
+        if not config.founders:
+            self.extinction_year=None
         for c in self.cells.values():
             self.occupied[c.pos]=0
         surface=(self.waterline-1)*config.width*config.height
