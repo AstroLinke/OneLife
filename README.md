@@ -16,7 +16,19 @@ The first bounded simulation now runs. It is a research toy, with one deliberate
 
 Read [the physics specification](docs/physics.md) for the implemented rules and [the research plan](docs/research.md) for controls, measurements, and prior work.
 
-## Model v5: solar evolution (latest experiment)
+## Model v6: artificial chemistry and climate (latest experiment)
+
+A 32³ world with conservative CHNOPS resource fields, two supplied chemical reactions, changing sunlight, temperature, depth pressure and gravity/buoyancy. Births require material as well as energy. Cells retain evolvable programs and collective mechanics. A zero-founder chemistry control is available; spontaneous replication from chemistry is not implemented.
+
+```sh
+python3 main_chemistry.py --years 1000000 --no-pace
+python3 main_chemistry.py --width 8 --height 8 --depth 8 --energy-input 4096 --diffusion 128 --years 10000 --no-pace
+python3 main_chemistry.py --chemistry-only --years 1000 --no-pace
+```
+
+[Model v6 specification and observed runs](docs/chemistry.md) · [Latest browser lab](https://astrolinke.github.io/onelife/) · [Preserved v5 lab](https://astrolinke.github.io/onelife/v5/).
+
+## Model v5: solar evolution
 
 A continuous directional sun supplies renewable energy. Cells must harvest it or receive energy from other cells through their own evolved programs. Attack and repair cost one energy and change membrane integrity by one. Membrane strength and memory size are inherited. Mutual bonds, attached births, coordinated group motion and fission are possible without a cooperative fitness bonus. Genome ceiling is configurable from 8 to 4096 words (default 256). No prescribed 50/50 outcome.
 
@@ -26,7 +38,7 @@ python3 main_solar.py --years 1000000 --seed 5 --max-words 1024 --no-pace
 python3 -m unittest discover -s tests
 ```
 
-[Model v5 specification](docs/solar.md) · [Solar web lab](https://astrolinke.github.io/onelife/) · [Preserved v4 web lab](https://astrolinke.github.io/onelife/v4/). The native v5 run stops at natural extinction by default. Prior engines and data are unchanged.
+[Model v5 specification](docs/solar.md) · [Solar web lab](https://astrolinke.github.io/onelife/v5/) · [Preserved v4 web lab](https://astrolinke.github.io/onelife/v4/). The native v5 run stops at natural extinction by default. Prior engines and data are unchanged.
 
 ## Model v4: emergent complexity
 
@@ -50,7 +62,7 @@ python3 main_ecosystem.py --years 10000 --no-pace
 python3 -m unittest discover -s tests
 ```
 
-For a native live 3D plot, install matplotlib in your Python environment and add `--view`. The latest [OneLife web laboratory](https://astrolinke.github.io/onelife/) implements v5; use the native v3 CLI for the original ecosystem. See the [v3 specification](docs/ecosystem.md) for exact rules, controls and limitations. This is an agent-based digital ecosystem with supplied cell and reproduction rules, not molecular biology or a demonstration of abiogenesis. Models v1 and v2 remain available below.
+For a native live 3D plot, install matplotlib in your Python environment and add `--view`. The latest [OneLife web laboratory](https://astrolinke.github.io/onelife/) implements v6; use the native v3 CLI for the original ecosystem. See the [v3 specification](docs/ecosystem.md) for exact rules, controls and limitations. This is an agent-based digital ecosystem with supplied cell and reproduction rules, not molecular biology or a demonstration of abiogenesis. Models v1 and v2 remain available below.
 
 ## Model v2: 3D DNA-inspired artificial life
 
